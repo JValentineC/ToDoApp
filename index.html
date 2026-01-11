@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="A production-ready todo app with reminders and offline support"
+        />
+        <title>Todo App</title>
+        <link
+            rel="icon"
+            href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✅</text></svg>"
+        />
+        <link rel="manifest" href="manifest.json" />
+        <meta name="theme-color" content="#1976d2" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="Todos" />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <main id="app">
+            <header class="app-header">
+                <h1>My Todo App</h1>
+                <button
+                    id="theme-toggle"
+                    class="theme-toggle"
+                    aria-label="Toggle dark mode"
+                >
+                    🌙
+                </button>
+            </header>
+
+            <!-- Todo Form -->
+            <section class="todo-form-section" aria-labelledby="form-heading">
+                <h2 id="form-heading" class="visually-hidden">Add New Todo</h2>
+                <form id="todo-form" class="todo-form">
+                    <div class="form-group">
+                        <label for="todo-title">Title</label>
+                        <input
+                            type="text"
+                            id="todo-title"
+                            name="title"
+                            required
+                            placeholder="What needs to be done?"
+                            autocomplete="off"
+                            maxlength="100"
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="todo-description"
+                            >Description (optional)</label
+                        >
+                        <textarea
+                            id="todo-description"
+                            name="description"
+                            rows="3"
+                            placeholder="Add more details..."
+                            maxlength="500"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="todo-due-date">Due Date & Time</label>
+                            <input
+                                type="datetime-local"
+                                id="todo-due-date"
+                                name="dueDate"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="todo-reminder">Remind Me</label>
+                            <select id="todo-reminder" name="reminder">
+                                <option value="">No reminder</option>
+                                <option value="604800000">1 week before</option>
+                                <option value="86400000">1 day before</option>
+                                <option value="3600000">1 hour before</option>
+                                <option value="1800000">
+                                    30 minutes before
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            Add Todo
+                        </button>
+                        <button
+                            type="button"
+                            id="cancel-edit"
+                            class="btn btn-secondary"
+                            style="display: none"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Filters and Sorting -->
+            <section class="todo-controls" aria-label="Filter and sort todos">
+                <div class="filters">
+                    <button
+                        class="filter-btn active"
+                        data-filter="all"
+                        aria-pressed="true"
+                    >
+                        All
+                    </button>
+                    <button
+                        class="filter-btn"
+                        data-filter="active"
+                        aria-pressed="false"
+                    >
+                        Active
+                    </button>
+                    <button
+                        class="filter-btn"
+                        data-filter="completed"
+                        aria-pressed="false"
+                    >
+                        Completed
+                    </button>
+                </div>
+
+                <div class="sort-controls">
+                    <label for="sort-select" class="visually-hidden"
+                        >Sort by</label
+                    >
+                    <select id="sort-select" class="sort-select">
+                        <option value="dateCreated">Date Created</option>
+                        <option value="dueDate">Due Date</option>
+                        <option value="title">Title</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Todo List -->
+            <section class="todo-list-section" aria-labelledby="list-heading">
+                <h2 id="list-heading" class="visually-hidden">Your Todos</h2>
+                <ul id="todo-list" class="todo-list" role="list">
+                    <!-- Todo items will be rendered here dynamically -->
+                </ul>
+                <div id="empty-state" class="empty-state">
+                    <p>No todos yet. Add one above to get started! 🎯</p>
+                </div>
+            </section>
+
+            <!-- Test Runner (Development Only) -->
+            <section
+                class="test-runner"
+                style="
+                    margin-top: 2rem;
+                    padding: 1rem;
+                    border: 2px dashed var(--color-border);
+                    border-radius: 8px;
+                "
+            >
+                <h3 style="margin-bottom: 0.5rem">🧪 Test Runner</h3>
+                <p
+                    style="
+                        font-size: 14px;
+                        color: var(--color-text-secondary);
+                        margin-bottom: 1rem;
+                    "
+                >
+                    Run unit tests to verify app functionality
+                </p>
+                <button id="run-tests" class="btn btn-secondary">
+                    Run All Tests
+                </button>
+                <pre
+                    id="test-output"
+                    style="
+                        display: none;
+                        margin-top: 1rem;
+                        padding: 1rem;
+                        background: var(--color-surface);
+                        border-radius: 8px;
+                        max-height: 300px;
+                        overflow-y: auto;
+                        font-size: 12px;
+                    "
+                ></pre>
+            </section>
+        </main>
+
+        <script src="tests.js"></script>
+        <script src="script.js" type="module"></script>
+    </body>
+</html>

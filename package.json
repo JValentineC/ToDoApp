@@ -1,0 +1,24 @@
+{
+    "name": "todo-app",
+    "version": "1.0.0",
+    "description": "A production-ready vanilla JS todo app with reminders and offline support",
+    "main": "script.js",
+    "scripts": {
+        "lint": "eslint *.js",
+        "lint:fix": "eslint *.js --fix",
+        "format": "prettier --write \"**/*.{html,css,js,json,md}\"",
+        "format:check": "prettier --check \"**/*.{html,css,js,json,md}\""
+    },
+    "keywords": [
+        "todo",
+        "vanilla-js",
+        "pwa",
+        "offline-first"
+    ],
+    "author": "",
+    "license": "MIT",
+    "devDependencies": {
+        "eslint": "^8.57.0",
+        "prettier": "^3.2.5"
+    }
+}
